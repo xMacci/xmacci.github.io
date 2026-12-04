@@ -11,6 +11,9 @@ export default class Projets {
       this.element.querySelectorAll('.projet-pagination .dot'),
     );
     this.pagination = this.element.querySelector('.projet-pagination');
+    // On épingle seulement le conteneur des cartes (100vh), pas le titre de la section
+    this.container =
+      this.element.querySelector('.projets__container') || this.element;
 
     this.init();
   }
@@ -26,10 +29,10 @@ export default class Projets {
 
       const mainTl = gsap.timeline({
         scrollTrigger: {
-          trigger: this.element,
+          trigger: this.container,
           start: 'top top',
           end: () => `+=${(totalCards - 1) * 100}%`,
-          pin: true,
+          pin: this.container,
           pinSpacing: true,
           scrub: 1,
           onUpdate: (self) => {

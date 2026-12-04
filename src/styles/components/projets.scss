@@ -30,20 +30,34 @@
         margin: 0;
         padding: 0;
 
+        // Numéros 01, 02, 03... au lieu des boules
         .dot {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 2px solid #80c200;
-            background-color: transparent;
-            cursor: pointer;
-            transition:
-                background-color 0.3s ease,
-                transform 0.3s ease;
+            button {
+                padding: 0;
+                border: none;
+                background: none;
+                font-family: var(--font-primary);
+                font-size: 1.25rem;
+                font-weight: bold;
+                line-height: 1;
+                color: var(--color-white);
+                opacity: 0.4;
+                cursor: pointer;
+                transform-origin: right center;
+                transition:
+                    color 0.3s ease,
+                    opacity 0.3s ease,
+                    transform 0.3s ease;
 
-            &.active {
-                background-color: #80c200;
-                transform: scale(1.25);
+                &:hover {
+                    opacity: 1;
+                }
+            }
+
+            &.active button {
+                color: var(--color-primary);
+                opacity: 1;
+                transform: scale(1.4);
             }
         }
 
@@ -280,4 +294,15 @@
     to {
         transform: rotate(360deg);
     }
+}
+
+// Titre de la page projets : un h1 qui garde l'apparence d'un h2
+.projets__title {
+    margin: 0.83em 0;
+    font-size: var(--font-size-h2);
+    color: var(--color-primary);
+    text-transform: uppercase;
+    -webkit-text-stroke-width: 0;
+    word-spacing: normal;
+    letter-spacing: normal;
 }

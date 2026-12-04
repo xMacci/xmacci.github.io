@@ -4,7 +4,7 @@
     position: fixed;
     top: 0;
     width: 100%;
-    padding: 30px 0px;
+    padding: 50px 0px;
     background-color: var(--color-black);
     transition:
         transform 0.4s ease,
@@ -14,7 +14,7 @@
         transform: translateY(-100%);
     }
 
-    @media screen and (max-width: 800px) {
+    @media screen and (max-width: $breakpoint-sm) {
         padding: 10px;
     }
 
@@ -27,8 +27,86 @@
     }
 }
 
+// Icônes du footer (.footer__socials) réutilisées et centrées dans le header
+.header__socials {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 11; // au-dessus du menu mobile ouvert
+    margin: 0;
+    padding: 0;
+    line-height: 1; // le body a line-height: 50px, ce qui décalait les icônes
+
+    li {
+        display: flex;
+        align-items: center;
+    }
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        color: var(--color-primary);
+        text-decoration: none;
+    }
+
+    // Mot qui apparaît à droite au survol. Le groupe reste centré :
+    // en prenant de la place, le mot pousse le logo vers la gauche.
+    .header__socials-label {
+        display: inline-block;
+        max-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateX(-10px);
+        font-weight: bold;
+        transition:
+            max-width 0.4s ease,
+            margin-left 0.4s ease,
+            opacity 0.3s ease,
+            transform 0.4s ease;
+    }
+
+    a:hover .header__socials-label,
+    a:focus-visible .header__socials-label {
+        max-width: 8em;
+        margin-left: var(--spacing-sm);
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    // Très petit écran : seulement les logos, pas de texte
+    @media screen and (max-width: $breakpoint-xs) {
+        .header__socials-label {
+            display: none;
+        }
+    }
+
+    // Version mobile : cachées dans la barre du header,
+    // elles apparaissent en bas du menu ouvert
+    @media screen and (max-width: 1300px) {
+        position: fixed;
+        top: auto;
+        bottom: var(--spacing-xl);
+        transform: translateX(-50%);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+            opacity 0.4s ease,
+            visibility 0.4s ease;
+
+        .nav-is-active & {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transition-delay: 0.3s; // le temps que le menu descende
+        }
+    }
+}
+
 .nav-menu {
-    @media screen and (max-width: 800px) {
+    @media screen and (max-width: 1300px) {
         color: var(--color-primary);
         background-color: var(--color-black);
         position: absolute;
@@ -52,7 +130,7 @@
         padding: 0;
         width: 100%;
 
-        @media screen and (max-width: 800px) {
+        @media screen and (max-width: 1300px) {
             flex-direction: column;
             justify-content: center;
             align-items: center;
@@ -115,7 +193,7 @@
         }
     }
 
-    @media screen and (max-width: 800px) {
+    @media screen and (max-width: 1300px) {
         display: block;
     }
 

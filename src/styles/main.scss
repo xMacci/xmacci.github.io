@@ -1,6 +1,6 @@
 //FONTS
 // ici sont chargé les fonts
-// Les polices Google sont chargées dans le <head> (_header.html et index.html) pour un affichage plus rapide.
+// Les polices Google sont chargées dans le <head> (_header.html) pour un affichage plus rapide.
 // TOOLS
 // mixins et fonctions utilisés globalement dans le SCSS (Sass)
 @import 'tools/cover';
@@ -61,7 +61,6 @@
 @import 'components/tabs';
 @import 'components/accordion';
 @import 'components/transition';
-@import 'components/balatro';
 @import 'components/frame';
 // UTILITIES
 // Utilitaires et classes auxiliaires avec possibilité de remplacer tout ce qui précède, par exemple masquer les éléments de la page

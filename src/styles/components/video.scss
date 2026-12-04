@@ -16,6 +16,7 @@
         margin: 0 auto; /* Centrage horizontal de la vidéo uniquement */
         border-radius: 25px;
         overflow: hidden;
+        cursor: pointer; // la vidéo se lance au clic
         transition: 0.3s ease-in-out;
 
         img {

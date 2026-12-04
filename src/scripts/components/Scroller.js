@@ -177,8 +177,8 @@ export default class Scroller {
 
       if (nbPanels === 0) continue;
 
-      const isMobile = window.matchMedia('(max-width: 768px)').matches;
-      const pinTarget = isMobile ? sectionHoriz.closest('.analysis-process') || sectionHoriz : sectionHoriz;
+      // On épingle seulement les cartes (100vh), jamais toute la section avec son titre
+      const pinTarget = sectionHoriz;
 
       gsap.to(panels, {
         xPercent: -100 * (nbPanels - 1),

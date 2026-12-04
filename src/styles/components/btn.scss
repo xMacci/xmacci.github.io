@@ -1,4 +1,12 @@
+// Angle animable pour la lumière qui fait le tour du bouton
+@property --neon-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
 .btn {
+    position: relative;
     background-color: var(--color-black);
     color: var(--color-white);
     font-size: var(--font-size-btn);
@@ -9,19 +17,75 @@
     cursor: pointer;
 
     box-shadow: 0 0 15px rgba(128, 194, 0, 0.6);
+    animation: neon-pulse 2s ease-in-out infinite alternate;
     transition:
         transform 0.2s ease,
         box-shadow 0.2s ease,
         background-color 0.2s ease;
 
+    // Trait de lumière qui tourne sur la bordure
+    &::before {
+        content: '';
+        position: absolute;
+        inset: -3px;
+        padding: 3px;
+        border-radius: inherit;
+        background: conic-gradient(
+            from var(--neon-angle),
+            transparent 0% 65%,
+            rgba(255, 255, 255, 0.9) 80%,
+            var(--color-primary) 90%,
+            transparent 100%
+        );
+        -webkit-mask:
+            linear-gradient(#000 0 0) content-box,
+            linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask:
+            linear-gradient(#000 0 0) content-box exclude,
+            linear-gradient(#000 0 0);
+        filter: drop-shadow(0 0 6px var(--color-primary));
+        animation: neon-spin 3s linear infinite;
+        pointer-events: none;
+    }
+
     &:hover {
         transform: translateY(-2px);
         background-color: var(--color-black);
         box-shadow: 0 0 25px rgba(128, 194, 0, 0.9);
+        animation: none;
+
+        &::before {
+            animation-duration: 1.5s;
+        }
     }
 
     &:active {
         transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+
+        &::before {
+            animation: none;
+            display: none;
+        }
+    }
+}
+
+@keyframes neon-spin {
+    to {
+        --neon-angle: 360deg;
+    }
+}
+
+@keyframes neon-pulse {
+    from {
+        box-shadow: 0 0 10px rgba(128, 194, 0, 0.4);
+    }
+    to {
+        box-shadow: 0 0 22px rgba(128, 194, 0, 0.85);
     }
 }
 .btn-credit {

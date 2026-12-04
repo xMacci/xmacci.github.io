@@ -45,7 +45,10 @@ export default class Modales {
   }
 
   open() {
-    const src = this.triggerImg.getAttribute('src');
+    // Version haute résolution si l'image a un data-full, sinon la même image
+    const src =
+      this.triggerImg.getAttribute('data-full') ||
+      this.triggerImg.getAttribute('src');
     const alt = this.triggerImg.getAttribute('alt');
 
     if (this.modalImg && src) {

@@ -86,7 +86,7 @@ export default class PageTransition {
       const isSamePage = linkPath === currentPath || href.startsWith('#');
       const hasHash = link.hash !== '' || href.includes('#');
 
-      // 1. Ancre sur la même page (ex: #projets ou a-propos.html#projets)
+      // 1. Ancre sur la même page (ex: #projets ou projets.html#projets)
       if (isSamePage && hasHash) {
         document.body.classList.remove('is-menu-open', 'nav-open');
         return;
