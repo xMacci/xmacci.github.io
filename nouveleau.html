@@ -400,14 +400,55 @@
                 </div>
             </section>
             <div class="separateur"></div>
-            <section class="autres projets" data-component="Projets">
+            <section class="projets projets--une" data-component="Projets" data-projets-grille>
                 <div class="wrapper">
-                    <h2>Autres Projets</h2>
+                    <h2>Autres projets</h2>
+                    <div class="projets-une__intro">
+                        <p class="projets-une__texte">
+                            Découvrez d’autres projets où j’ai mis mes compétences en pratique, du design d’interface jusqu’à l’intégration web.
+                        </p>
+                        <a href="projets.html" class="btn">Voir tous les projets</a>
+                    </div>
 
-                    <div class="projets__container">
-                        <!-- Pin dots-->
+                    <div class="projets-une__grille">
+                        <article class="projet-card">
+                            <div class="projet-card__header__container">
+                                <div class="projet-card__header">
+                                    <h3 class="projet-card__title">Portfolio</h3>
 
-                        <!-- Project Card -->
+                                    <div class="line">
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                    </div>
+
+                                    <div class="projet-card__meta">
+                                        <h3>Projet étudiant</h3>
+                                        <span class="accent">*</span>
+                                        <h3>Production Web</h3>
+                                        <span class="accent">*</span>
+                                        <h3>Design</h3>
+                                    </div>
+
+                                    <h3>CSS JS HTML</h3>
+                                </div>
+                            </div>
+
+                            <a class="projet-card__body" href="portfolio.html">
+                                <div class="projet-card__image-container">
+                                    <!-- Image Noir & Blanc (Visible par défaut) -->
+                                    <img width="948" height="667" loading="lazy" decoding="async" src="assets/images/portfolio/portfolio_nb.webp" alt="Portfolio" class="projet-card__img projet-card__img--nb" />
+
+                                    <!-- Image Couleur (Cachée par défaut) -->
+                                    <img width="948" height="667" loading="lazy" decoding="async" src="assets/images/portfolio/portfolio_color.webp" alt="Portfolio Couleur" class="projet-card__img projet-card__img--color" />
+
+                                    <div class="badge-voir-projet">
+                                        <img width="272" height="272" loading="lazy" decoding="async" src="assets/images/voirplus.webp" alt="Voir le projet" />
+                                    </div>
+                                </div>
+                            </a>
+                        </article>
                         <article class="projet-card">
                             <div class="projet-card__header__container">
                                 <div class="projet-card__header">
@@ -447,54 +488,6 @@
                     </div>
                 </div>
             </section>
-            <section class="autres projets" data-component="Projets">
-                <div class="wrapper">
-                    <h2>Autres Projets</h2>
-
-                    <div class="separateur__btn"></div>
-                    <div class="projets__container">
-                        <!-- Pin dots-->
-
-                        <!-- Project Card -->
-                        <article class="projet-card">
-                            <div class="projet-card__header__container">
-                                <div class="projet-card__header">
-                                    <h3 class="projet-card__title">NinjaRush</h3>
-
-                                    <div class="line">
-                                        <span class="line__inner"></span>
-                                        <span class="line__inner"></span>
-                                        <span class="line__inner"></span>
-                                        <span class="line__inner"></span>
-                                    </div>
-
-                                    <div class="projet-card__meta">
-                                        <h3>Projet étudiant</h3>
-                                        <span class="accent">*</span>
-                                        <h3>Design UX/UI Web</h3>
-                                    </div>
-
-                                    <h3>Maquette Figma</h3>
-                                </div>
-                            </div>
-
-                            <a class="projet-card__body" href="ninjarush.html">
-                                <div class="projet-card__image-container">
-                                    <!-- Image Noir & Blanc (Visible par défaut) -->
-                                    <img width="948" height="667" loading="lazy" decoding="async" src="assets/images/ninjarush/ninjarush_nb.webp" alt="NinjaRush" class="projet-card__img projet-card__img--nb" />
-
-                                    <!-- Image Couleur (Cachée par défaut) -->
-                                    <img width="948" height="667" loading="lazy" decoding="async" src="assets/images/ninjarush/ninjarush_color.webp" alt="NinjaRush Couleur" class="projet-card__img projet-card__img--color" />
-
-                                    <div class="badge-voir-projet">
-                                        <img width="272" height="272" loading="lazy" decoding="async" src="assets/images/voirplus.webp" alt="Voir le projet" />
-                                    </div>
-                                </div>
-                            </a>
-                        </article>
-                    </div>
-                </div>
-            </section>
             <footer class="footer">
                 <div class="wrapper">
                     <a class="scroll-to-top" href="#top" aria-label="Retour en haut de la page">
@@ -515,7 +508,7 @@
 
 
                             <form class="contact__form" data-component="Form" action="https://formsubmit.co/marcos.sosa.silva002@gmail.com" method="POST" autocomplete="off">
-                                <input type="hidden" name="_next" value="https://xmacci-web.github.io/Portfolio/">
+                                <input type="hidden" name="_next" value="https://xmacci.github.io/">
                                 <div class="form__body">
 
                                     <div class="contact__field">
@@ -551,39 +544,6 @@
 
 
                     </section>
-                    <nav class="nav__footer" data-scrolly='zoomOut'>
-                        <ul class="links footer__links">
-                            <li><a href="ai.html" class="link text-highlight">Utilisation IA</a></li>
-                            <li><a href="assets/marcos-sosa-silva-cv.pdf" target="_blank" rel="noopener" class="link">CV</a></li>
-                            <li><a href="./projets.html" class="link">Mes projets</a></li>
-                        </ul>
-                        <ul class="footer__socials">
-                            <li><a href="https://github.com/xMacci" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                                    <svg class="icon icon--lg">
-                                        <use href="#icon-github">
-
-                                        </use>
-                                    </svg>
-                                </a>
-                            </li>
-                            <li><a href="https://www.linkedin.com/in/marcos-sosa-silva-941729202/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                                    <svg class="icon icon--lg">
-                                        <use href="#icon-linkedIn"></use>
-                                    </svg>
-                                </a></li>
-                            <li><a href="https://www.youtube.com/channel/UCVOjCheD03A4IwJseeHy51Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                                    <svg class="icon icon--lg">
-                                        <use href="#icon-youtube"></use>
-                                    </svg>
-                                </a></li>
-                            <li><a href="https://ca.pinterest.com/marcossosasilva002/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
-                                    <svg class="icon icon--lg">
-                                        <use href="#icon-pinterest"></use>
-                                    </svg>
-                                </a></li>
-
-                        </ul>
-                    </nav>
                     <div class="footer__copyright">
                         <span>2026 © Marcos Sosa Silva</span>
                     </div>
