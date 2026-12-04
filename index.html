@@ -1,32 +1,35 @@
-<!doctype html>
+<!-- prettier-ignore -->
+<!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
     <title>Marcos Sosa Silva | Designer UI/UX et développeur web</title>
-    <meta name="description" content="Portfolio de Marcos Sosa Silva, designer UI/UX et développeur web junior. Interfaces conçues sur Figma et intégrées en HTML, CSS et JavaScript." />
+    <meta name="description" content="Découvrez Marcos Sosa Silva, designer UI/UX et développeur web junior : ses compétences, ses projets et ses centres d’intérêt." />
     <meta name="author" content="Marcos Sosa Silva" />
     <meta name="theme-color" content="#090909" />
     <link rel="canonical" href="https://xmacci.github.io/" />
+    <meta property="og:url" content="https://xmacci.github.io/" />
 
     <!-- Aperçu lors du partage (Facebook, LinkedIn, Discord, iMessage...) -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_CA" />
     <meta property="og:site_name" content="Marcos Sosa Silva | Portfolio" />
-    <meta property="og:url" content="https://xmacci.github.io/" />
     <meta property="og:title" content="Marcos Sosa Silva | Designer UI/UX et développeur web" />
-    <meta property="og:description" content="Portfolio de Marcos Sosa Silva, designer UI/UX et développeur web junior. Interfaces conçues sur Figma et intégrées en HTML, CSS et JavaScript." />
+    <meta property="og:description" content="Découvrez Marcos Sosa Silva, designer UI/UX et développeur web junior : ses compétences, ses projets et ses centres d’intérêt." />
     <meta property="og:image" content="https://xmacci.github.io/assets/images/og/og-default.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Marcos Sosa Silva, designer UI/UX et développeur web" />
+    <meta property="og:image:alt" content="Marcos Sosa Silva | Designer UI/UX et développeur web" />
 
     <!-- Aperçu sur X / Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Marcos Sosa Silva | Designer UI/UX et développeur web" />
-    <meta name="twitter:description" content="Portfolio de Marcos Sosa Silva, designer UI/UX et développeur web junior. Interfaces conçues sur Figma et intégrées en HTML, CSS et JavaScript." />
+    <meta name="twitter:description" content="Découvrez Marcos Sosa Silva, designer UI/UX et développeur web junior : ses compétences, ses projets et ses centres d’intérêt." />
     <meta name="twitter:image" content="https://xmacci.github.io/assets/images/og/og-default.jpg" />
     <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
@@ -45,21 +48,17 @@
     <script src="scripts/main.js" defer></script>
 </head>
 
-<body data-component="Scrolly" data-no-repeat>
-    <div class="preloader" data-component="Preloader">
-        <div class="preloader__text">
-            <span class="preloader__counter">0</span>
-            %
-        </div>
-    </div>
+<body data-component="Scrolly">
     <div class="custom-cursor" data-component="CustomCursor">
         <span class="cursor-text">click</span>
     </div>
-    <video class="video" src="./assets/videos/videobg.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
-    <canvas id="balatro" aria-hidden="true"></canvas>
-    <svg class="noise" style="display: none">
+    <video class="video" src="assets/videos/videobg.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+    <svg class="noise" style="display: none;">
         <filter id="blackNoise">
+            <!-- Size: 0.7 -->
             <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" stitchTiles="stitch" />
+
+            <!-- Density: 58% + Couleur: Noire -->
             <feColorMatrix type="matrix" values="0 0 0 0 0
                         0 0 0 0 0
                         0 0 0 0 0
@@ -67,75 +66,460 @@
         </filter>
     </svg>
     <div class="noise-overlay"></div>
+
     <div class="transition-overlay" data-component="PageTransition">
         <div class="panel panel--top"></div>
         <div class="panel panel--bottom"></div>
     </div>
-    <section class="hero hero--hub" data-component="GsapAnimate">
+    <header class="header" data-component="Header" data-auto-hide data-threshold="0.1">
         <div class="wrapper">
-            <div class="hero__content">
-                <h1 class="hero__title" data-gsap="fromBottom" data-delay="0.3">
-                    <span class="word-wrapper">
-                        <span class="word-main">Marcos</span>
-                        <span class="word-under" aria-hidden="true">Marcos</span>
-                    </span>
 
-                    <span class="word-wrapper">
-                        <span class="word-main">Sosa</span>
-                        <span class="word-under" aria-hidden="true">Sosa</span>
-                    </span>
+            <a data-component="GsapAnimate" data-gsap="fadeIn" data-delay="0.6" href="index.html" class="logo">
 
-                    <span class="word-wrapper">
-                        <span class="word-main">Silva</span>
-                        <span class="word-under silva" aria-hidden="true">Silva</span>
-                    </span>
-                </h1>
-            </div>
+                Mass
+            </a>
 
-            <p class="hero__text" data-gsap="fromLeft" data-delay="0.25">
-                <span class="text-highlight">Designer UI/UX</span>
-                et
-                <span class="text-highlight">développeur web junior,</span>
-                je conçois des interfaces sur Figma et les intègre en HTML/CSS/JS. Je recherche un
-                <span class="text-highlight">stage pour</span>
-                <span class="text-highlight">apprendre</span>
-                à vos côtés et
-                <span class="text-highlight">contribuer</span>
-                à vos projets.
-            </p>
-
-            <div class="hero__actions" data-gsap="fromRight" data-delay="0.4">
-                <a href="a-propos.html" class="btn btn-hub">À PROPOS</a>
-                <a href="./a-propos.html#projets" class="btn btn-hub">MES PROJETS</a>
-                <a href="assets/marcos-sosa-silva-cv.pdf" target="_blank" rel="noopener" class="btn btn-hub">MON CV</a>
-            </div>
-
-            <nav class="nav__footer" data-gsap="zoomIn" data-delay="0.55">
-                <div class="footer__socials">
-                    <a href="https://github.com/xMacci" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <ul class="footer__socials header__socials">
+                <li><a href="https://github.com/xMacci" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                         <svg class="icon icon--lg">
                             <use href="#icon-github"></use>
                         </svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/marcos-sosa-silva-941729202/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <span class="header__socials-label" aria-hidden="true">GitHub</span>
+                    </a></li>
+                <li><a href="https://www.linkedin.com/in/marcos-sosa-silva-941729202/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg class="icon icon--lg">
                             <use href="#icon-linkedIn"></use>
                         </svg>
-                    </a>
-                    <a href="https://www.youtube.com/channel/UCVOjCheD03A4IwJseeHy51Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                        <span class="header__socials-label" aria-hidden="true">LinkedIn</span>
+                    </a></li>
+                <li><a href="https://www.youtube.com/channel/UCVOjCheD03A4IwJseeHy51Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
                         <svg class="icon icon--lg">
                             <use href="#icon-youtube"></use>
                         </svg>
-                    </a>
-                    <a href="https://ca.pinterest.com/marcossosasilva002/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+                        <span class="header__socials-label" aria-hidden="true">YouTube</span>
+                    </a></li>
+                <li><a href="https://ca.pinterest.com/marcossosasilva002/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
                         <svg class="icon icon--lg">
                             <use href="#icon-pinterest"></use>
                         </svg>
-                    </a>
-                </div>
+                        <span class="header__socials-label" aria-hidden="true">Pinterest</span>
+                    </a></li>
+                <li><a href="assets/marcos-sosa-silva-cv.pdf" target="_blank" rel="noopener" aria-label="Mon CV (PDF)">
+                        <svg class="icon icon--lg">
+                            <use href="#icon-pdf"></use>
+                        </svg>
+                        <span class="header__socials-label" aria-hidden="true">MON CV</span>
+                    </a></li>
+            </ul>
+
+            <nav class="nav-menu nav-primary">
+
+                <ul class="links">
+                    <li>
+                        <a class="link" href="./index.html">À propos</a>
+                    </li>
+                    <li>
+                        <a class="link" href="./projets.html">Mes projets</a>
+                    </li>
+
+                </ul>
+
             </nav>
+            <button class="header__toggle js-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+
+
         </div>
-    </section>
+
+    </header>
+    <div class="modal js-modal">
+        <button class="header__toggle close js-modal-close" aria-label="Fermer">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <img class="modal-content js-modal-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
+        <div class="caption js-modal-caption"></div>
+    </div>
+    <!-- Fermés dans _footer.html -->
+    <div id="smooth-wrapper" data-component="Scroller">
+        <div id="smooth-content">
+            <div class="separateur__header"></div>
+            <section class="hero" data-component="GsapAnimate" data-component="Words">
+                <div class="wrapper">
+                    <div class="hero__media" data-component="GsapAnimate">
+                        <img width="750" height="763" fetchpriority="high" src="assets/images/herotemp.webp" alt="Portrait de Marcos Sosa Silva" data-gsap="zoomIn" data-delay="0.5" data-scale data-scale-force="0.01" />
+                    </div>
+                    <div class="hero__content">
+                        <div class="hero__content">
+                            <h1 class="hero__title" data-gsap="fromBottom" data-delay="0.3">
+                                Marcos Sosa Silva
+                            </h1>
+                        </div>
+
+                        <div class="hero__subtitle" data-component="Words" data-duration="1500" data-anim-duration="0.5" data-y-offset="40">
+                            <h2 class="hero__subtitle-item" data-gsap="zoomIn" data-delay="0.1" data-rotate-item>Designer Ui</h2>
+                            <h2 class="hero__subtitle-item" data-rotate-item>Développeur Web</h2>
+                        </div>
+                        <div class="hero__sous-titre" data-gsap="fromBottom" data-delay="0.5">
+                            <p class="small" data-component="TextAnimScramble">Défilez vers le bas</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="line" data-component="GsapAnimate" data-gsap="fromLeft" data-delay="0.8">
+                    <span class="line__inner"></span>
+                    <span class="line__inner"></span>
+                    <span class="line__inner"></span>
+                    <span class="line__inner"></span>
+                </div>
+            </section>
+            <div class="separateur"></div>
+            <section class="hero__under">
+                <div class="wrapper">
+                    <p data-component="TextAnim" data-stagger="0.005" data-duration="0.1" data-delay="0.05">
+                        Je suis une personne qui aime
+                        <span class="text-highlight" data-text-scramble data-duration="2">le design</span>
+                        et qui peut aussi se débrouiller dans
+                        <span class="text-highlight" data-text-scramble data-duration="2">l'intégration web.</span>
+                        Je suis particulièrement motivée par l'apprentissage continu et le travail d'équipe. Je m'adapte très rapidement à de nouveaux environnements et
+                        outils.
+                    </p>
+                </div>
+            </section>
+            <div class="separateur"></div>
+
+            <section class="section__competences">
+                <div class="wrapper">
+                    <h2>Mes Compétences</h2>
+                    <div class="competences__container">
+                        <ul class="competences__list" data-scrolly="fromLeft">
+                            <li>Design web</li>
+                            <li>Design UI/UX</li>
+                            <li>Design graphique</li>
+                            <li>Intégration web</li>
+                            <li>Intégration php</li>
+                            <li>Création vidéo</li>
+                        </ul>
+
+                        <div class="competences__medias" data-scrolly="fromRight">
+                            <img width="480" height="418" loading="lazy" decoding="async" src="assets/images/competences.webp" alt="Montage photo réalisé dans Photoshop" data-skew data-lag="0.5" />
+                            <img width="500" height="472" loading="lazy" decoding="async" src="assets/images/competences2.webp" alt="Montage vidéo réalisé dans Premiere Pro" data-skew data-lag="0.9" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="separateur__competences"></div>
+            <div class="separateur__competences"></div>
+            <section class="sections__logiciel" data-scrolly="fromBottom">
+                <div class="wrapper">
+                    <ul>
+                        <li>
+                            <svg class="icon icon--sm">
+                                <use href="#icon-figma"></use>
+                            </svg>
+                        </li>
+                        <li>
+                            <svg class="icon icon--sm">
+                                <use href="#icon-javascript"></use>
+                            </svg>
+                        </li>
+                        <li>
+                            <svg class="icon icon--sm">
+                                <use href="#icon-css"></use>
+                            </svg>
+                        </li>
+                        <li>
+                            <svg class="icon icon--sm">
+                                <use href="#icon-php"></use>
+                            </svg>
+                        </li>
+                        <li>
+                            <svg class="icon icon--sm">
+                                <use href="#icon-github"></use>
+                            </svg>
+                        </li>
+
+                        <li>
+                            <svg class="icon icon--sm">
+                                <use href="#icon-illustrator"></use>
+                            </svg>
+                        </li>
+                        <li>
+                            <svg class="icon icon--sm">
+                                <use href="#icon-photoshop"></use>
+                            </svg>
+                        </li>
+                        <li>
+                            <svg class="icon icon--sm">
+                                <use href="#icon-aftereffects"></use>
+                            </svg>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="separateur"></div>
+
+            <section class="caractere" data-component="Theme">
+                <div class="wrapper">
+                    <div class="caractere-container" data-pin-items>
+                        <h2>Ce que je suis</h2>
+                        <div class="caractere-mots-wrapper">
+                            <div class="caractere-mots mot-1" data-pin-word>
+                                <span class="caractere-mots__titre">RÉCEPTIF</span>
+                                <div class="caractere-mots__texte">
+                                    <p class="caractere-mots__desc" data-pin-desc>J’écoute les <strong data-component="TextAnimScramble" data-scramble-scroll>critiques</strong> et je m’en sers pour <strong data-component="TextAnimScramble" data-scramble-scroll>améliorer</strong> mon travail.</p>
+                                    <div class="line" aria-hidden="true">
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="caractere-mots mot-2" data-pin-word>
+                                <span class="caractere-mots__titre">PERSÉVÉRANT</span>
+                                <div class="caractere-mots__texte">
+                                    <p class="caractere-mots__desc" data-pin-desc>Quand un <strong data-component="TextAnimScramble" data-scramble-scroll>problème</strong> bloque, je cherche jusqu’à trouver la <strong data-component="TextAnimScramble" data-scramble-scroll>solution</strong>.</p>
+                                    <div class="line" aria-hidden="true">
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="caractere-mots mot-3" data-pin-word>
+                                <span class="caractere-mots__titre">ADAPTABLE</span>
+                                <div class="caractere-mots__texte">
+                                    <p class="caractere-mots__desc" data-pin-desc><strong data-component="TextAnimScramble" data-scramble-scroll>Nouveaux outils</strong>, nouvelles contraintes&nbsp;: je m’ajuste <strong data-component="TextAnimScramble" data-scramble-scroll>rapidement</strong>.</p>
+                                    <div class="line" aria-hidden="true">
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="caractere-mots mot-4" data-pin-word>
+                                <span class="caractere-mots__titre">SOCIABLE</span>
+                                <div class="caractere-mots__texte">
+                                    <p class="caractere-mots__desc" data-pin-desc>J’aime travailler en <strong data-component="TextAnimScramble" data-scramble-scroll>équipe</strong> et partager mes <strong data-component="TextAnimScramble" data-scramble-scroll>idées</strong>.</p>
+                                    <div class="line" aria-hidden="true">
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                        <span class="line__inner"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="videos-youtube">
+                <div class="wrapper">
+                    <h2>Vidéo de présentation</h2>
+
+                    <div class="video-youtube" data-scrolly="zoomOut" data-component="YouTube" data-video-id="SfY3lW0ZMRU">
+                        <div class="video__media js-video">
+                            <img width="1390" height="721" loading="lazy" decoding="async" class="js-poster" src="assets/images/covervideo.webp" alt="Vidéo de présentation" />
+                            <img class="logo--yt" src="assets/images/play.svg" alt="" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="separateur"></div>
+            <section class="interets">
+                <div class="wrapper">
+                    <h2>Ce que j’aime</h2>
+                </div>
+
+                <div class="interets__container">
+                    <!-- Ligne 1 : MUSIQUE (vers la gauche) -->
+                    <div class="marquee marquee--left" data-scrolly="fromLeft">
+                        <div class="marquee__track">
+                            <span class="filled green">MUSIQUE</span>
+                            <span class="outline green">MUSIQUE</span>
+                            <span class="filled green">MUSIQUE</span>
+                            <span class="outline green">MUSIQUE</span>
+                        </div>
+                        <div class="marquee__track" aria-hidden="true">
+                            <span class="filled green">MUSIQUE</span>
+                            <span class="outline green">MUSIQUE</span>
+                            <span class="filled green">MUSIQUE</span>
+                            <span class="outline green">MUSIQUE</span>
+                        </div>
+                    </div>
+
+                    <!-- Ligne 2 : JEUX VIDÉOS (vers la droite) -->
+                    <div class="marquee marquee--right" data-scrolly="fromRight">
+                        <div class="marquee__track" data-scrolly="fromLeft">
+                            <span class="filled dark">JEUXVIDÉOS</span>
+                            <span class="outline dark">JEUXVIDÉOS</span>
+                            <span class="filled dark">JEUXVIDÉOS</span>
+                            <span class="outline dark">JEUXVIDÉOS</span>
+                        </div>
+                        <div class="marquee__track" aria-hidden="true">
+                            <span class="filled dark">JEUXVIDÉOS</span>
+                            <span class="outline dark">JEUXVIDÉOS</span>
+                            <span class="filled dark">JEUXVIDÉOS</span>
+                            <span class="outline dark">JEUXVIDÉOS</span>
+                        </div>
+                    </div>
+
+                    <!-- Ligne 3 : CINÉMA (vers la gauche) -->
+                    <div class="marquee marquee--left" data-scrolly="fromLeft">
+                        <div class="marquee__track">
+                            <span class="filled green">CINÉMA</span>
+                            <span class="outline green">CINÉMA</span>
+                            <span class="filled green">CINÉMA</span>
+                            <span class="outline green">CINÉMA</span>
+                        </div>
+                        <div class="marquee__track" aria-hidden="true">
+                            <span class="filled green">CINÉMA</span>
+                            <span class="outline green">CINÉMA</span>
+                            <span class="filled green">CINÉMA</span>
+                            <span class="outline green">CINÉMA</span>
+                        </div>
+                        <div class="marquee__track" aria-hidden="true">
+                            <span class="filled green">CINÉMA</span>
+                            <span class="outline green">CINÉMA</span>
+                            <span class="filled green">CINÉMA</span>
+                            <span class="outline green">CINÉMA</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="separateur"></div>
+            <section class="recherche" data-component="Words" data-duration="1500" data-anim-duration="0.5" data-y-offset="80" data-scrolly="blurIn">
+                <div class="wrapper">
+                    <h2>Ce que je recherche</h2>
+
+                    <div class="recherche__content">
+                        <div class="recherche__text">
+                            <span class="recherche__item" data-rotate-item>
+                                Je veux apprendre
+                                <br />
+                                avec vous
+                            </span>
+                            <span class="recherche__item" data-rotate-item>
+                                Je veux m’adapter
+                                <br />
+                                à vous
+                            </span>
+                            <span class="recherche__item" data-rotate-item>
+                                Je veux découvrir
+                                <br />
+                                avec vous
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="separateur"></div>
+
+            <footer class="footer">
+                <div class="wrapper">
+                    <a class="scroll-to-top" href="#top" aria-label="Retour en haut de la page">
+                        <svg class="icon icon--xl top">
+                            <use href="#icon-arrowup"></use>
+                        </svg>
+                    </a>
+                    <section id="contact" class="contact">
+
+                        <div class="contact__container">
+
+                            <!-- Titre en escalier (Gauche) -->
+                            <h2 class="contact__title">
+                                <span class="contact__word contact__word--1" data-component="TextAnimScramble">ON</span>
+                                <span class="contact__word contact__word--2" data-component="TextAnimScramble">SE</span>
+                                <span class="contact__word contact__word--3" data-component="TextAnimScramble">PARLE?</span>
+                            </h2>
+
+
+                            <form class="contact__form" data-component="Form" action="https://formsubmit.co/marcos.sosa.silva002@gmail.com" method="POST" autocomplete="off">
+                                <input type="hidden" name="_next" value="https://xmacci-web.github.io/Portfolio/">
+                                <div class="form__body">
+
+                                    <div class="contact__field">
+                                        <input type="text" name="fullname" placeholder="Nom" required />
+                                        <p class="error-msg"><span class="accent">*</span> Rentrez votre nom</p>
+                                    </div>
+
+                                    <div class="contact__field">
+                                        <input type="email" name="email" placeholder="Courriel" required />
+                                        <p class="error-msg"> <span class="accent">*</span> Le courriel n'est pas valide</p>
+                                    </div>
+
+                                    <div class="contact__field">
+                                        <textarea name="comment" placeholder="Message" rows="2" required></textarea>
+                                        <p class="error-msg"> <span class="accent">*</span> Veuillez inscrire votre message</p>
+                                    </div>
+
+                                    <button type="submit" class="btn spacing-btn">ENVOYER</button>
+                                </div>
+
+                                <div class="form__confirmation">
+                                    <h2 class="contact__thanks">MERCI !</h2>
+                                </div>
+                            </form>
+
+                        </div>
+                        <div class="line">
+                            <span class="line__inner"></span>
+                            <span class="line__inner"></span>
+                            <span class="line__inner"></span>
+                            <span class="line__inner"></span>
+                        </div>
+
+
+                    </section>
+                    <nav class="nav__footer" data-scrolly='zoomOut'>
+                        <ul class="links footer__links">
+                            <li><a href="ai.html" class="link text-highlight">Utilisation IA</a></li>
+                            <li><a href="assets/marcos-sosa-silva-cv.pdf" target="_blank" rel="noopener" class="link">CV</a></li>
+                            <li><a href="./projets.html" class="link">Mes projets</a></li>
+                        </ul>
+                        <ul class="footer__socials">
+                            <li><a href="https://github.com/xMacci" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                                    <svg class="icon icon--lg">
+                                        <use href="#icon-github">
+
+                                        </use>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li><a href="https://www.linkedin.com/in/marcos-sosa-silva-941729202/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                    <svg class="icon icon--lg">
+                                        <use href="#icon-linkedIn"></use>
+                                    </svg>
+                                </a></li>
+                            <li><a href="https://www.youtube.com/channel/UCVOjCheD03A4IwJseeHy51Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                                    <svg class="icon icon--lg">
+                                        <use href="#icon-youtube"></use>
+                                    </svg>
+                                </a></li>
+                            <li><a href="https://ca.pinterest.com/marcossosasilva002/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+                                    <svg class="icon icon--lg">
+                                        <use href="#icon-pinterest"></use>
+                                    </svg>
+                                </a></li>
+
+                        </ul>
+                    </nav>
+                    <div class="footer__copyright">
+                        <span>2026 © Marcos Sosa Silva</span>
+                    </div>
+
+                </div>
+            </footer>
+        </div>
+    </div>
 </body>
 
 </html>
