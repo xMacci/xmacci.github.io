@@ -1,0 +1,31 @@
+// Section « Et l'IA sur mon projet ? » (accueil) : lien vers la déclaration IA.
+// Le thème repasse au foncé en arrivant sur cette section (data-theme-end).
+.section-ia {
+    h2 {
+        margin: 0;
+    }
+
+    // Texte à gauche, bouton à droite, centrés verticalement entre eux
+    .section-ia__ligne {
+        margin-top: var(--spacing-xl); // espace sous le titre
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--spacing-lg);
+
+        @media screen and (max-width: $breakpoint-sm) {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    .section-ia__texte {
+        max-width: 60ch;
+        margin: 0;
+    }
+
+    .btn {
+        flex-shrink: 0;
+        padding: 20px 35px;
+    }
+}

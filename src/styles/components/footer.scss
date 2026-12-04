@@ -15,38 +15,7 @@
     }
 }
 
-.nav__footer {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    @media screen and (max-width: $breakpoint-md) {
-        flex-direction: column;
-        gap: 30px;
-        text-align: center;
-        align-items: center;
-    }
-
-    .footer__links {
-        display: flex;
-        align-items: center;
-        gap: var(--spacing-lg);
-        li {
-            list-style: none;
-            a {
-                list-style: none;
-            }
-        }
-        @media screen and (max-width: $breakpoint-sm) {
-            flex-direction: column;
-            gap: 30px;
-            text-align: center;
-            justify-content: center;
-            padding-left: 0;
-        }
-    }
-}
-
-// Partagé par le footer et le header
+// Icônes sociales (utilisées dans le header)
 .footer__socials {
     display: flex;
     align-items: center;
@@ -75,7 +44,7 @@
 
 .footer__copyright {
     text-align: center;
-    padding-top: 20px;
+    padding: var(--spacing-md) 0; // même espace au-dessus et en dessous
     font-size: var(--font-size-footer);
     color: var(--color-white);
 }

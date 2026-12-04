@@ -306,3 +306,93 @@
     word-spacing: normal;
     letter-spacing: normal;
 }
+
+/* --- PROJETS À LA UNE (accueil) ---
+   Réutilise les cartes de la page projets, en version mobile,
+   deux côte à côte sur ordi */
+.projets--une {
+    perspective: none;
+
+    // Texte + bouton sur la même ligne, centrés verticalement entre eux
+    .projets-une__intro {
+        margin-top: var(--spacing-lg); // espace sous le titre
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--spacing-lg);
+        margin-bottom: var(--spacing-xl); // espace avant les projets
+
+        .btn {
+            flex-shrink: 0;
+            padding: 20px 35px;
+        }
+
+        @media screen and (max-width: $breakpoint-sm) {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    .projets-une__texte {
+        max-width: 60ch;
+        margin: 0;
+    }
+
+    .projets-une__grille {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-lg);
+
+        @media screen and (max-width: $breakpoint-md) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .projet-card {
+        position: relative;
+        top: auto;
+        left: auto;
+        height: auto;
+        padding: 0;
+        justify-content: flex-start;
+        background-color: transparent;
+        will-change: auto;
+
+        .projet-card__header__container {
+            position: relative;
+            top: auto;
+            left: auto;
+            align-self: flex-start;
+            width: 100%;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .projet-card__header .projet-card__title {
+            font-size: var(--font-size-h2);
+            -webkit-text-stroke-width: 2px;
+        }
+
+        .projet-card__meta {
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+        }
+
+        .projet-card__body {
+            padding-top: 0;
+        }
+
+        .projet-card__image-container {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 948 / 667;
+
+            .badge-voir-projet {
+                width: 22%;
+                height: auto;
+                left: auto;
+                right: 4%;
+                bottom: 4%;
+            }
+        }
+    }
+}

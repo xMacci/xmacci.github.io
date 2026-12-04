@@ -21,6 +21,13 @@ export default class Projets {
   init() {
     if (!this.cards.length) return;
 
+    // Grille (projets à la une) : pas d'empilement, seulement
+    // l'animation d'entrée de la version mobile, sur toutes les tailles
+    if (this.element.hasAttribute('data-projets-grille')) {
+      this.cards.forEach((card) => this.animateCardContent(card, false));
+      return;
+    }
+
     const mm = gsap.matchMedia();
 
     // --- 1. DESKTOP (>= 769px) : Stacking 3D avec Pinning ---

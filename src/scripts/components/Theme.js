@@ -6,7 +6,10 @@ export default class Theme {
     gsap.registerPlugin(ScrollTrigger);
 
     this.element = element;
-    this.footer = document.querySelector('footer');
+    // Fin du thème clair : la section marquée data-theme-end, sinon le footer
+    this.themeEnd =
+      document.querySelector('[data-theme-end]') ||
+      document.querySelector('footer');
 
     this.init();
   }
@@ -21,11 +24,11 @@ export default class Theme {
       onLeaveBack: () => document.body.classList.remove('theme-light'),
     });
 
-    /* --- Retrait du thème clair au footer --- */
-    if (this.footer) {
+    /* --- Retrait du thème clair (section data-theme-end ou footer) --- */
+    if (this.themeEnd) {
       ScrollTrigger.create({
-        trigger: this.footer,
-        start: 'top 80%',
+        trigger: this.themeEnd,
+        start: 'top 50%',
         onEnter: () => document.body.classList.remove('theme-light'),
         onLeaveBack: () => document.body.classList.add('theme-light'),
       });
