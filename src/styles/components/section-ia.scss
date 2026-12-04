@@ -5,12 +5,12 @@
         margin: 0;
     }
 
-    // Texte à gauche, bouton à droite, centrés verticalement entre eux
+    // Texte puis bouton en dessous
     .section-ia__ligne {
         margin-top: var(--spacing-xl); // espace sous le titre
         display: flex;
-        justify-content: space-between;
-        align-items: center;
+        flex-direction: column; // bouton sous le texte
+        align-items: flex-start;
         gap: var(--spacing-lg);
 
         @media screen and (max-width: $breakpoint-sm) {
@@ -22,10 +22,12 @@
     .section-ia__texte {
         max-width: 60ch;
         margin: 0;
+        padding: 0; // annule le padding-bottom global des <p> (ai.scss)
     }
 
     .btn {
         flex-shrink: 0;
-        padding: 20px 35px;
+        padding: 25px 45px;
+        line-height: 1; // sinon le line-height de 50px du body gonfle le bouton
     }
 }

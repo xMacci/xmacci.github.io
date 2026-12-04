@@ -313,18 +313,19 @@
 .projets--une {
     perspective: none;
 
-    // Texte + bouton sur la même ligne, centrés verticalement entre eux
+    // Texte puis bouton en dessous
     .projets-une__intro {
         margin-top: var(--spacing-lg); // espace sous le titre
         display: flex;
-        justify-content: space-between;
-        align-items: center;
+        flex-direction: column; // bouton sous le texte
+        align-items: flex-start;
         gap: var(--spacing-lg);
         margin-bottom: var(--spacing-xl); // espace avant les projets
 
         .btn {
             flex-shrink: 0;
-            padding: 20px 35px;
+            padding: 25px 45px;
+            line-height: 1; // sinon le line-height de 50px du body gonfle le bouton
         }
 
         @media screen and (max-width: $breakpoint-sm) {
@@ -336,6 +337,7 @@
     .projets-une__texte {
         max-width: 60ch;
         margin: 0;
+        padding: 0; // annule le padding-bottom global des <p> (ai.scss)
     }
 
     .projets-une__grille {
