@@ -1850,14 +1850,15 @@ body.is-loading {
 .projets--une .projets-une__intro {
   margin-top: var(--spacing-lg);
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--spacing-lg);
   margin-bottom: var(--spacing-xl);
 }
 .projets--une .projets-une__intro .btn {
   flex-shrink: 0;
-  padding: 20px 35px;
+  padding: 25px 45px;
+  line-height: 1;
 }
 @media screen and (max-width: 768px) {
   .projets--une .projets-une__intro {
@@ -1868,6 +1869,7 @@ body.is-loading {
 .projets--une .projets-une__texte {
   max-width: 60ch;
   margin: 0;
+  padding: 0;
 }
 .projets--une .projets-une__grille {
   display: grid;
@@ -2260,8 +2262,8 @@ body.is-loading {
 .section-ia .section-ia__ligne {
   margin-top: var(--spacing-xl);
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--spacing-lg);
 }
 @media screen and (max-width: 768px) {
@@ -2273,10 +2275,12 @@ body.is-loading {
 .section-ia .section-ia__texte {
   max-width: 60ch;
   margin: 0;
+  padding: 0;
 }
 .section-ia .btn {
   flex-shrink: 0;
-  padding: 20px 35px;
+  padding: 25px 45px;
+  line-height: 1;
 }
 
 .contact {
