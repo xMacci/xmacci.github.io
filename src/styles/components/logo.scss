@@ -1,17 +1,118 @@
+// Logo « Mass » façon graffiti : au survol, chaque lettre est « bombée »
+// l'une après l'autre : un nuage de peinture, la lettre penche un peu,
+// prend une ombre 3D de tag, et la peinture coule en dessous.
+// Réglages par lettre dans le HTML : --i (ordre), --rot (inclinaison),
+// --drip-x (position horizontale de la coulure, 0% = bord gauche de la lettre),
+// --drip-y (hauteur où elle part, 0% = haut de la lettre, défaut 78%),
+// --drip-h (longueur, 0 = pas de coulure).
+// Pas de transform sur .logo lui-même : GSAP (fadeIn) y écrit un transform
+// en ligne, ce qui annulait l'ancien scale au survol.
 .logo {
     font-size: var(--font-size-brand) !important;
     font-family: var(--font-secondary) !important;
     z-index: 10;
-    transform: scale(0.8);
-    transition: all 0.8s $ease-out-expo;
     color: var(--color-primary);
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
+    line-height: 1.1;
+}
 
-    &:hover {
-        transform: scale(1);
+.logo__letter {
+    --delay: calc(var(--i) * 0.08s);
+    position: relative;
+    display: inline-block;
+    // Même nombre d'ombres qu'au survol pour que la transition soit fluide
+    text-shadow:
+        0 0 0 transparent,
+        0 0 0 transparent;
+    transition:
+        color 0.3s ease,
+        transform 0.4s $ease-out-expo,
+        text-shadow 0.3s ease;
+
+    // Nuage de peinture : copie floue de la lettre, visible un instant
+    &::before {
+        content: attr(data-letter);
+        position: absolute;
+        inset: 0;
+        color: var(--color-primary);
+        filter: blur(6px);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    // Coulure de peinture qui descend sous la lettre
+    &::after {
+        content: '';
+        position: absolute;
+        top: var(
+            --drip-y,
+            78%
+        ); // 78 % par défaut si la lettre ne le précise pas
+        left: var(--drip-x);
+        width: 0.07em;
+        height: 0;
+        background-color: var(--color-white);
+        border-radius: 0 0 999px 999px;
+        transition: height 0.25s ease; // remonte vite quand on quitte
+        pointer-events: none;
+    }
+
+    .logo:hover &,
+    .logo:focus-visible & {
         color: var(--color-white);
+        transform: rotate(var(--rot)) translateY(-0.04em);
+        text-shadow:
+            0.04em 0.04em 0 var(--color-primary),
+            0.09em 0.09em 0 var(--color-black);
+        transition:
+            color 0.15s ease var(--delay),
+            transform 0.5s $ease-out-expo var(--delay),
+            text-shadow 0.25s ease var(--delay);
+
+        &::before {
+            animation: logo-spray 0.6s ease-out var(--delay);
+        }
+
+        &::after {
+            height: var(--drip-h);
+            // La peinture coule lentement, après le coup de bombe
+            transition: height 1.4s cubic-bezier(0.3, 0, 0.6, 1)
+                calc(var(--delay) + 0.35s);
+        }
+    }
+}
+
+@keyframes logo-spray {
+    0% {
+        opacity: 0;
+        transform: scale(1.4);
+    }
+    30% {
+        opacity: 0.9;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+
+// Mouvement réduit : simple changement de couleur
+@media (prefers-reduced-motion: reduce) {
+    .logo__letter {
+        .logo:hover &,
+        .logo:focus-visible & {
+            transform: none;
+
+            &::before {
+                animation: none;
+            }
+
+            &::after {
+                height: 0;
+            }
+        }
     }
 }

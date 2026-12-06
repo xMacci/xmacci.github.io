@@ -68,11 +68,23 @@
     }
 
     a:hover .header__socials-label,
-    a:focus-visible .header__socials-label {
+    a:focus-visible .header__socials-label,
+    .header__socials-cv .header__socials-label {
         max-width: 8em;
         margin-left: var(--spacing-sm);
         opacity: 1;
         transform: translateX(0);
+    }
+
+    // « MON CV » reste ouvert par défaut ; il se referme
+    // quand on survole une autre icône, qui s'ouvre à sa place
+    &:has(a:not(.header__socials-cv):hover, a:not(.header__socials-cv):focus-visible)
+        .header__socials-cv
+        .header__socials-label {
+        max-width: 0;
+        margin-left: 0;
+        opacity: 0;
+        transform: translateX(-10px);
     }
 
     // Très petit écran : seulement les logos, pas de texte
