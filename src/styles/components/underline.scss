@@ -23,6 +23,12 @@
         bottom: 0;
         left: 0;
     }
+    // Page en cours : en vert et soulignée en permanence
+    &.is-active {
+        --underline-scale: 1;
+        color: var(--color-primary);
+    }
+
     &:hover {
         --underline-scale: 1.1;
         color: var(--color-primary);

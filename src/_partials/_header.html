@@ -114,12 +114,15 @@
 
                 <nav class="nav-menu nav-primary">
                     
+                    {# Lien actif : « À propos » sur l'accueil, « Mes projets » sur la liste et sur chaque page projet #}
+                    {% set current = page is defined ? page : null %}
+                    {% set pages_projets = ["projets.html", "boxotel.html", "bsc.html", "missionzero.html", "ninjarush.html", "nouveleau.html", "portfolio.html"] %}
                     <ul class="links">
                         <li>
-                            <a class="link" href="./index.html">À propos</a>
+                            <a class="link{{ current == '' ? ' is-active' }}" href="./index.html"{{ current == '' ? ' aria-current="page"' }}>À propos</a>
                         </li>
                         <li>
-                            <a class="link" href="./projets.html">Mes projets</a>
+                            <a class="link{{ current in pages_projets ? ' is-active' }}" href="./projets.html"{{ current == 'projets.html' ? ' aria-current="page"' }}>Mes projets</a>
                         </li>
                         
                     </ul>
