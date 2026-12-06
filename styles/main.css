@@ -1159,6 +1159,10 @@ body.is-loading {
   bottom: 0;
   left: 0;
 }
+.link.is-active {
+  --underline-scale: 1;
+  color: var(--color-primary);
+}
 .link:hover {
   --underline-scale: 1.1;
   color: var(--color-primary);
