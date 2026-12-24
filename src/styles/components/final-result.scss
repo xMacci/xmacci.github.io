@@ -1,0 +1,255 @@
+// ==========================================================================
+//   Résultat final des pages projets : en-tête (étape 05, titre, texte,
+//   bouton) puis mosaïque d'écrans. Ninja Rush : 1 grand écran + 2 petits
+//   et la bande « Les autres ninjas ». Autres projets : le prototype Figma.
+// ==========================================================================
+
+.final-result {
+    --final-line: rgba(250, 250, 250, 0.15);
+
+    padding: var(--spacing-xl, 72px) 0;
+    color: var(--color-white, #fafafa);
+
+    .wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+    }
+
+    // --- En-tête ---------------------------------------------------------------
+
+    &__head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto; // le bouton garde sa largeur
+        gap: clamp(2rem, 5.5vw, 80px);
+        align-items: end;
+    }
+
+    &__intro {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        max-width: 56rem;
+    }
+
+    &__eyebrow {
+        font-size: 14px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--color-primary);
+    }
+
+    &__title {
+        margin: 0;
+        line-height: 1;
+        text-transform: uppercase;
+        color: var(--color-white, #fafafa);
+    }
+
+    &__text {
+        margin: 0;
+        padding: 0; // ai.scss ajoute un padding-bottom à tous les <p>
+        font-size: clamp(0.875rem, 1.25vw, 18px);
+        line-height: 1.7 !important; // le body force 50px sur tous les <p>
+        color: rgba(250, 250, 250, 0.78);
+
+        .text-highlight {
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+    }
+
+    // Même bouton néon que le reste du site, en plus compact
+    &__btn {
+        justify-self: end;
+        padding: 20px 32px;
+        line-height: 1.2;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    // --- Mosaïque ----------------------------------------------------------------
+
+    &__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 24px;
+
+        &--single {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    &__side {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    &__shot {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    &__shot img,
+    &__thumb img,
+    &__frame {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: 1px solid var(--final-line);
+        border-radius: 6px;
+        overflow: hidden;
+        background: #151515;
+    }
+
+    &__shot img,
+    &__thumb img {
+        height: auto;
+        object-fit: cover;
+        cursor: zoom-in;
+        transition: border-color 0.3s ease;
+
+        &:hover {
+            border-color: var(--color-primary);
+        }
+    }
+
+    // Écrans en 4:3 (ex. Boxotel) : le grand écran a alors la même
+    // hauteur que les 2 petits empilés à côté
+    &--4-3 &__shot img,
+    &--4-3 &__thumb img {
+        aspect-ratio: 4 / 3;
+    }
+
+    // Bureau/tablette : le grand écran s'étire pour finir à la même hauteur
+    // que la colonne des 2 petits (légendes comprises)
+    @media screen and (min-width: $breakpoint-sm + 1) {
+        .final-result__grid:not(.final-result__grid--single) > .final-result__shot img {
+            flex: 1;
+            min-height: 0;
+            aspect-ratio: auto;
+        }
+    }
+
+    &__frame iframe {
+        border: 0;
+    }
+
+    &__caption {
+        font-size: 13px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        line-height: 1.4;
+        color: rgba(250, 250, 250, 0.6);
+
+        span {
+            color: var(--color-primary);
+        }
+    }
+
+    // --- Les autres ninjas -------------------------------------------------------
+
+    &__more {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    &__more-title {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin: 0;
+        font-size: 14px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        line-height: 1.4;
+        color: var(--color-white, #fafafa);
+
+        // Ligne qui prolonge le titre
+        &::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--final-line);
+        }
+    }
+
+    &__strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+
+        // 9 écrans (ex. NouvelEau) : grille de 3 × 3
+        &--3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    // --- Tablette ----------------------------------------------------------------
+
+    @media screen and (max-width: $breakpoint-md) {
+        &__head {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 24px;
+        }
+
+        &__btn {
+            justify-self: start;
+        }
+
+        &__strip {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    // --- Mobile : grand écran, puis les 2 petits côte à côte -----------------------
+
+    @media screen and (max-width: $breakpoint-sm) {
+        padding: 28px 0;
+
+        .wrapper {
+            gap: 28px;
+        }
+
+        &__intro {
+            gap: 12px;
+        }
+
+        &__eyebrow {
+            font-size: 12px;
+        }
+
+        &__text {
+            line-height: 1.6 !important;
+        }
+
+        &__btn {
+            justify-self: stretch;
+            padding: 16px 24px;
+            text-align: center;
+        }
+
+        &__grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 20px;
+        }
+
+        &__side {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        &__caption {
+            font-size: 11px;
+        }
+
+        &__strip {
+            gap: 12px;
+        }
+    }
+}

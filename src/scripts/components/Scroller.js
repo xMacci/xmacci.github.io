@@ -177,8 +177,10 @@ export default class Scroller {
 
       if (nbPanels === 0) continue;
 
-      // On épingle seulement les cartes (100vh), jamais toute la section avec son titre
+      // On épingle le bloc de 100vh (cartes, ou étapes du processus avec
+      // leur titre et leur barre de progression)
       const pinTarget = sectionHoriz;
+      const setStep = this.initProcessProgress(sectionHoriz, panels);
 
       gsap.to(panels, {
         xPercent: -100 * (nbPanels - 1),
@@ -192,9 +194,41 @@ export default class Scroller {
           snap: 1 / (nbPanels - 1),
           end: () => `+=${sectionHoriz.offsetWidth * (nbPanels - 1) + buffer}`,
           anticipatePin: 1,
+          onUpdate: setStep
+            ? (self) => setStep(Math.round(self.progress * (nbPanels - 1)))
+            : undefined,
         },
       });
     }
+  }
+
+  // Processus des pages projets : titre du groupe (analyse, créatif...),
+  // compteur « 01 / 04 » et barres de progression selon l'étape affichée.
+  // Renvoie null si la section n'a pas ces éléments (ex. cartes de projets).
+  initProcessProgress(section, panels) {
+    const titleEl = section.querySelector('.js-process-title');
+    const currentEl = section.querySelector('.js-process-current');
+    const bars = section.querySelectorAll('.process__bar');
+    if (!titleEl && !currentEl && !bars.length) return null;
+
+    let current = -1;
+
+    const setStep = (index) => {
+      if (index === current) return;
+      current = index;
+
+      const title = panels[index].dataset.title;
+      if (titleEl && title) titleEl.textContent = title;
+      if (currentEl) currentEl.textContent = String(index + 1).padStart(2, '0');
+
+      bars.forEach((bar, i) => {
+        bar.classList.toggle('is-done', i < index);
+        bar.classList.toggle('is-active', i === index);
+      });
+    };
+
+    setStep(0);
+    return setStep;
   }
   setOptions() {
     if (this.element.querySelector('[data-skew]')) {

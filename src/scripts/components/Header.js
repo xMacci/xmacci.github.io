@@ -1,3 +1,5 @@
+import { ScrollSmoother } from 'gsap/ScrollSmoother.js';
+
 export default class Header {
   constructor(element) {
     this.element = element;
@@ -77,10 +79,19 @@ export default class Header {
   }
 
   onToggleNav() {
-    this.html.classList.toggle('nav-is-active');
+    const isActive = this.html.classList.toggle('nav-is-active');
+    this.lockScroll(isActive);
   }
 
   closeNav() {
     this.html.classList.remove('nav-is-active');
+    this.lockScroll(false);
+  }
+
+  // Menu ouvert : on bloque aussi le défilement de ScrollSmoother
+  // (le CSS seul ne suffit pas à arrêter la molette sur bureau)
+  lockScroll(isLocked) {
+    const smoother = ScrollSmoother.get();
+    if (smoother) smoother.paused(isLocked);
   }
 }

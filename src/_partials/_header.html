@@ -54,6 +54,14 @@
     </head>
 
     <body data-component="Scrolly" >
+        {% if page is defined and page == "" %}
+        <div class="preloader" data-component="Preloader">
+            <div class="preloader__text">
+                <span class="preloader__counter">0</span>
+                %
+            </div>
+        </div>
+        {% endif %}
         <div class="custom-cursor" data-component="CustomCursor">
             <span class="cursor-text">click</span>
         </div>
