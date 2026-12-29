@@ -205,3 +205,103 @@
         }
     }
 }
+
+// Icônes sociales (styles de base : .footer__socials) sous le sous-titre du hero de l'accueil
+.hero__socials {
+    position: relative;
+    z-index: 2;
+    flex-wrap: wrap;
+    gap: 60px;
+    margin: 80px 0 0;
+
+    // Mobile : on resserre un peu
+    @media screen and (max-width: $breakpoint-sm) {
+        gap: 30px;
+        margin-top: var(--spacing-lg);
+    }
+
+    padding: 0;
+    line-height: 1; // le body a line-height: 50px, ce qui décalait les icônes
+
+    li {
+        display: flex;
+        align-items: center;
+    }
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        color: var(--color-primary);
+        text-decoration: none;
+    }
+
+    // Mot qui apparaît à droite de l'icône au survol
+    .hero__socials-label {
+        display: inline-block;
+        max-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateX(-10px);
+        font-weight: bold;
+        transition:
+            max-width 0.4s ease,
+            margin-left 0.4s ease,
+            opacity 0.3s ease,
+            transform 0.4s ease;
+    }
+
+    a:hover .hero__socials-label,
+    a:focus-visible .hero__socials-label {
+        max-width: 8em;
+        margin-left: var(--spacing-sm);
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    // Bureau seulement : « MON CV » reste ouvert par défaut ; il se referme
+    // quand on survole une autre icône, qui s'ouvre à sa place.
+    // En tablette/mobile, il se comporte comme les autres.
+    @media screen and (min-width: 1301px) {
+        .hero__socials-cv .hero__socials-label {
+            max-width: 8em;
+            margin-left: var(--spacing-sm);
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        &:has(a:not(.hero__socials-cv):hover, a:not(.hero__socials-cv):focus-visible)
+            .hero__socials-cv
+            .hero__socials-label {
+            max-width: 0;
+            margin-left: 0;
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+    }
+
+    // Très petit écran : seulement les logos, pas de texte (sauf « MON CV »)
+    @media screen and (max-width: $breakpoint-xs) {
+        .hero__socials-label {
+            display: none;
+        }
+    }
+
+    // Mobile : « MON CV » toujours ouvert, seul sur sa ligne en haut,
+    // et les autres icônes côte à côte en dessous
+    @media screen and (max-width: $breakpoint-sm) {
+        .hero__socials-item--cv {
+            order: -1;
+            flex-basis: 100%;
+            justify-content: center;
+        }
+
+        .hero__socials-cv .hero__socials-label {
+            display: inline-block;
+            max-width: 8em;
+            margin-left: var(--spacing-sm);
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+}
