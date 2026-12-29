@@ -7,18 +7,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 
-
-
-
-
     <title>Boxotel Projet | Marcos Sosa Silva</title>
     <meta name="description" content="Refonte UX/UI du site de Boxotel : une interface modernisée et une expérience utilisateur optimisée, fidèle à l’essence du site original." />
     <meta name="author" content="Marcos Sosa Silva" />
     <meta name="theme-color" content="#090909" />
-
     <link rel="canonical" href="https://xmacci.github.io/boxotel.html" />
     <meta property="og:url" content="https://xmacci.github.io/boxotel.html" />
-
 
     <!-- Aperçu lors du partage (Facebook, LinkedIn, Discord, iMessage...) -->
     <meta property="og:type" content="website" />
@@ -84,42 +78,7 @@
                 <span class="logo__letter" data-letter="M" style="--i: 0; --rot: -4deg; --drip-x: 05%; --drip-h: 0.45em" aria-hidden="true">M</span><span class="logo__letter" data-letter="a" style="--i: 1; --rot: 3deg; --drip-x: 80%; --drip-h: 0.25em" aria-hidden="true">a</span><span class="logo__letter" data-letter="s" style="--i: 2; --rot: -2deg; --drip-x: 40%; --drip-h: 0" aria-hidden="true">s</span><span class="logo__letter" data-letter="s" style="--i: 3; --rot: 5deg; --drip-x: 55%; --drip-h: 0.6em" aria-hidden="true">s</span>
             </a>
 
-            <ul class="footer__socials header__socials">
-                <li><a href="https://github.com/xMacci" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <svg class="icon icon--lg">
-                            <use href="#icon-github"></use>
-                        </svg>
-                        <span class="header__socials-label" aria-hidden="true">GitHub</span>
-                    </a></li>
-                <li><a href="https://www.linkedin.com/in/marcos-sosa-silva-941729202/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <svg class="icon icon--lg">
-                            <use href="#icon-linkedIn"></use>
-                        </svg>
-                        <span class="header__socials-label" aria-hidden="true">LinkedIn</span>
-                    </a></li>
-                <li><a href="https://www.youtube.com/channel/UCVOjCheD03A4IwJseeHy51Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                        <svg class="icon icon--lg">
-                            <use href="#icon-youtube"></use>
-                        </svg>
-                        <span class="header__socials-label" aria-hidden="true">YouTube</span>
-                    </a></li>
-                <li><a href="https://ca.pinterest.com/marcossosasilva002/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
-                        <svg class="icon icon--lg">
-                            <use href="#icon-pinterest"></use>
-                        </svg>
-                        <span class="header__socials-label" aria-hidden="true">Pinterest</span>
-                    </a></li>
-                <li><a href="assets/marcos-sosa-silva-cv.pdf" class="header__socials-cv" target="_blank" rel="noopener" aria-label="Mon CV (PDF)">
-                        <svg class="icon icon--lg">
-                            <use href="#icon-pdf"></use>
-                        </svg>
-                        <span class="header__socials-label" aria-hidden="true">MON CV</span>
-                    </a></li>
-            </ul>
-
             <nav class="nav-menu nav-primary">
-
-
 
 
                 <ul class="links">
@@ -129,7 +88,9 @@
                     <li>
                         <a class="link is-active" href="./projets.html">Mes projets</a>
                     </li>
-
+                    <li>
+                        <a class="link" href="#contact">Contact</a>
+                    </li>
                 </ul>
 
             </nav>
@@ -156,6 +117,7 @@
     <!-- Fermés dans _footer.html -->
     <div id="smooth-wrapper" data-component="Scroller">
         <div id="smooth-content">
+
 
             <div class="separateur__header"></div>
             <section class="hero hero--projet" data-component="GsapAnimate">
@@ -249,29 +211,19 @@
                 </div>
             </section>
             <div class="separateur"></div>
-            <!-- Processus d'Analyse -->
-            <section class="analysis-process">
-                <div class="wrapper">
-                    <h2 class="analysis-process__main-title">PROCESSUS D’ANALYSE</h2>
-                    <div class="horiz js-horiz" data-horiz>
-                        <div class="analysis-process__track" data-scrolly="fromBottom">
-                            <!-- Étape 1 -->
-                            <article class="analysis-process__panel js-panel">
-                                <div class="analysis-process__step">
-                                    <span class="step-num">01</span>
-                                    <h3>Diagnostic UX/UI de l'existant</h3>
-                                </div>
+            <!-- Processus (analyse puis création / développement) -->
+            <section class="process">
+                <div class="process__stage js-horiz" data-horiz>
+                    <h2 class="process__main-title js-process-title">Processus d’analyse</h2>
 
-                                <div class="analysis-process__medias">
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_analysis_1_1.webp" alt="Diagnostic UX/UI 1" data-component="Modales" />
-                                    </div>
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_analysis_1_2.webp" alt="Diagnostic UX/UI 2" data-component="Modales" />
-                                    </div>
-                                </div>
-
-                                <p class="analysis-process__desc">
+                    <div class="process__track" data-scrolly="fromBottom">
+                        <!-- Étape 01 -->
+                        <article class="process__panel js-panel" data-title="Processus d’analyse">
+                            <div class="process__info">
+                                <span class="process__num" aria-hidden="true">01</span>
+                                <span class="process__label">Analyse</span>
+                                <h3 class="process__title">Diagnostic UX/UI de l'existant</h3>
+                                <p class="process__desc">
                                     <span class="text-highlight">Étude approfondie de l'interface</span>
                                     et des visuels afin d'
                                     <span class="text-highlight">identifier</span>
@@ -283,85 +235,75 @@
                                     et les
                                     <span class="text-highlight">opportunités d'amélioration.</span>
                                 </p>
-                            </article>
+                            </div>
 
-                            <!-- Étape 2 -->
-                            <article class="analysis-process__panel js-panel">
-                                <div class="analysis-process__step">
-                                    <span class="step-num">02</span>
-                                    <h3>Recherche d'inspiration</h3>
+                            <div class="process__medias">
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_analysis_1_1.webp" alt="Diagnostic UX/UI 1" data-component="Modales" />
                                 </div>
-
-                                <div class="analysis-process__medias">
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_analysis_2_1.webp" alt="Recherche d'inspiration 1" data-component="Modales" />
-                                    </div>
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_analysis_2_2.webp" alt="Recherche d'inspiration 2" data-component="Modales" />
-                                    </div>
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_analysis_1_2.webp" alt="Diagnostic UX/UI 2" data-component="Modales" />
                                 </div>
+                            </div>
+                        </article>
 
-                                <p class="analysis-process__desc">
+                        <!-- Étape 02 -->
+                        <article class="process__panel js-panel" data-title="Processus d’analyse">
+                            <div class="process__info">
+                                <span class="process__num" aria-hidden="true">02</span>
+                                <span class="process__label">Analyse</span>
+                                <h3 class="process__title">Recherche d'inspiration</h3>
+                                <p class="process__desc">
                                     Exploration sur
                                     <span class="text-highlight">Awwwards, Behance et Dribbble</span>
                                     afin de
                                     <span class="text-highlight">repérer les tendances UI actuelles</span>
                                     : typographies immersives, espaces aérés et jeux de grilles dynamiques.
                                 </p>
-                            </article>
-                        </div>
-                    </div>
-                </div>
-            </section>
+                            </div>
 
-            <!-- Processus Créatif -->
-            <section class="analysis-process">
-                <div class="wrapper">
-                    <h2 class="analysis-process__main-title">Processus Créatif</h2>
-                    <div class="horiz js-horiz" data-horiz>
-                        <div class="analysis-process__track" data-scrolly="fromBottom">
-                            <!-- Étape 1 -->
-                            <article class="analysis-process__panel js-panel">
-                                <div class="analysis-process__step">
-                                    <span class="step-num">01</span>
-                                    <h3>Création de la bibliothèque de composantes</h3>
+                            <div class="process__medias">
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_analysis_2_1.webp" alt="Recherche d'inspiration 1" data-component="Modales" />
                                 </div>
-
-                                <div class="analysis-process__medias">
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_creatif_1_1.webp" alt="Bibliothèque de composantes 1" data-component="Modales" />
-                                    </div>
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" src="assets/images/boxotel/boxotel_creatif_1_2.webp" alt="Bibliothèque de composantes 2" data-component="Modales" />
-                                    </div>
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_analysis_2_2.webp" alt="Recherche d'inspiration 2" data-component="Modales" />
                                 </div>
+                            </div>
+                        </article>
 
-                                <p class="analysis-process__desc">
+                        <!-- Étape 03 -->
+                        <article class="process__panel js-panel" data-title="Processus créatif">
+                            <div class="process__info">
+                                <span class="process__num" aria-hidden="true">03</span>
+                                <span class="process__label">Créatif</span>
+                                <h3 class="process__title">Création de la bibliothèque de composantes</h3>
+                                <p class="process__desc">
                                     Conception d'
                                     <span class="text-highlight">un système d'éléments UI réutilisables</span>
                                     et modulaires pour garantir
                                     <span class="text-highlight">une cohérence visuelle</span>
                                     sur l'ensemble du site.
                                 </p>
-                            </article>
+                            </div>
 
-                            <!-- Étape 2 -->
-                            <article class="analysis-process__panel js-panel">
-                                <div class="analysis-process__step">
-                                    <span class="step-num">02</span>
-                                    <h3>Création des maquettes & Prototypage</h3>
+                            <div class="process__medias">
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_creatif_1_1.webp" alt="Bibliothèque de composantes 1" data-component="Modales" />
                                 </div>
-
-                                <div class="analysis-process__medias">
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_creatif_2_1.webp" alt="Maquettes et Prototypage 1" data-component="Modales" />
-                                    </div>
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_creatif_2_2.webp" alt="Maquettes et Prototypage 2" data-component="Modales" />
-                                    </div>
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" src="assets/images/boxotel/boxotel_creatif_1_2.webp" alt="Bibliothèque de composantes 2" data-component="Modales" />
                                 </div>
+                            </div>
+                        </article>
 
-                                <p class="analysis-process__desc">
+                        <!-- Étape 04 -->
+                        <article class="process__panel js-panel" data-title="Processus créatif">
+                            <div class="process__info">
+                                <span class="process__num" aria-hidden="true">04</span>
+                                <span class="process__label">Créatif</span>
+                                <h3 class="process__title">Création des maquettes & Prototypage</h3>
+                                <p class="process__desc">
                                     <span class="text-highlight">Conception des maquettes</span>
                                     haute fidélité et d'un
                                     <span class="text-highlight">prototype interactif sur Figma</span>
@@ -370,33 +312,96 @@
                                     intégrant les visuels et la grille tarifaire de
                                     <span class="text-highlight">Boxotel.</span>
                                 </p>
-                            </article>
+                            </div>
+
+                            <div class="process__medias">
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_creatif_2_1.webp" alt="Maquettes et Prototypage 1" data-component="Modales" />
+                                </div>
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_creatif_2_2.webp" alt="Maquettes et Prototypage 2" data-component="Modales" />
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="process__progress" aria-hidden="true">
+                        <span class="process__count"><strong class="js-process-current">01</strong> / 04</span>
+                        <div class="process__bars">
+                            <span class="process__bar is-active"></span>
+                            <span class="process__bar"></span>
+                            <span class="process__bar"></span>
+                            <span class="process__bar"></span>
                         </div>
+                        <span class="process__hint">Défilez →</span>
                     </div>
                 </div>
             </section>
 
-            <section class="resultat">
+            <section class="final-result final-result--4-3">
                 <div class="wrapper">
-                    <h2>Résultat final</h2>
-                    <p>
-                        Après avoir pris un peu de temps et essayé différentes options, j’ai fini par obtenir un projet dont j’étais satisfait. J’ai réussi à
-                        <span class="text-highlight">garder la base</span>
-                        du site en ajoutant
-                        <span class="text-highlight">ma propre touche,</span>
-                        ce qui a donné ce résultat :
-                        <span class="text-highlight">un site moderne</span>
-                        qui
-                        <span class="text-highlight">améliore l’expérience utilisateur.</span>
-                    </p>
+                    <div class="final-result__head">
+                        <div class="final-result__intro">
+                            <span class="final-result__eyebrow">Résultat · Boxotel</span>
+                            <h2 class="final-result__title">Résultat final</h2>
+                            <p class="final-result__text">
+                                Après avoir essayé différentes options, j’ai obtenu un projet dont je suis fier. J’ai réussi à
+                                <span class="text-highlight">garder la base du site</span>
+                                tout en ajoutant
+                                <span class="text-highlight">ma propre touche</span>,
+                                ce qui a donné
+                                <span class="text-highlight">un site moderne</span>
+                                qui
+                                <span class="text-highlight">améliore l’expérience utilisateur</span>.
+                            </p>
+                        </div>
+                        <a href="https://www.figma.com/proto/3o6iNMcn9bhz7vqbIlNPNQ/1021_sosa_silva_marcos_TP2?node-id=8441-11857&amp;p=f&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=4218%3A2734&amp;starting-point-node-id=8441%3A11857&amp;show-proto-sidebar=1" target="_blank" rel="noopener" class="btn final-result__btn" data-component="TextAnimScramble">Tester le prototype ↗</a>
+                    </div>
 
-                    <a href="https://www.figma.com/design/3o6iNMcn9bhz7vqbIlNPNQ/1021_sosa_silva_marcos_TP2?m=auto&t=2X4ynNFisS2Ylkr5-6" target="_blank" class="btn" data-component="TextAnimScramble">
-                        Voir le projet
-                    </a>
+                    <div class="final-result__grid" data-scrolly="fromBottom">
+                        <figure class="final-result__shot">
+                            <img width="1054" height="791" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_final_01_accueil.webp" alt="Page d’accueil de Boxotel" data-component="Modales" />
+                            <figcaption class="final-result__caption"><span>01</span> · Accueil</figcaption>
+                        </figure>
+                        <div class="final-result__side">
+                            <figure class="final-result__shot">
+                                <img width="1054" height="791" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_final_02_concept.webp" alt="Section Le concept de Boxotel" data-component="Modales" />
+                                <figcaption class="final-result__caption"><span>02</span> · Le concept</figcaption>
+                            </figure>
+                            <figure class="final-result__shot">
+                                <img width="1054" height="790" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_final_03_chambres.webp" alt="Section des chambres : studios, lofts et suites" data-component="Modales" />
+                                <figcaption class="final-result__caption"><span>03</span> · Chambres</figcaption>
+                            </figure>
+                        </div>
+                    </div>
 
-                    <div class="projet_goal_medias" data-scrolly="zoomIn">
-                        <div class="iframe-container">
-                            <iframe loading="lazy" title="Prototype Figma - Boxotel" src="https://embed.figma.com/proto/3o6iNMcn9bhz7vqbIlNPNQ/1021_sosa_silva_marcos_TP2?node-id=8441-11857&p=f&scaling=scale-down&content-scaling=fixed&page-id=4218%3A2734&starting-point-node-id=8441%3A11857&show-proto-sidebar=1&embed-host=share" allowfullscreen></iframe>
+                    <div class="final-result__more">
+                        <h3 class="final-result__more-title">Autres écrans</h3>
+                        <div class="final-result__strip">
+                            <div class="final-result__thumb">
+                                <img width="1054" height="795" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_final_06_grand_studio_queen.webp" alt="Page de la chambre Grand studio Queen" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1054" height="789" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_final_07_commodites.webp" alt="Section des commodités de l’hôtel" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1054" height="791" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_final_08_spa.webp" alt="Section Notre spa" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1054" height="791" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_final_09_localisation.webp" alt="Section Notre localisation avec la carte" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1054" height="791" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_final_04_type_de_voyage.webp" alt="Choix du type de voyage" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1054" height="790" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_final_05_filtrer_chambres.webp" alt="Filtres de la liste des chambres" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1440" height="995" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_final_10_menu.webp" alt="Menu de navigation ouvert" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1140" height="707" loading="lazy" decoding="async" class="hover-img" src="assets/images/boxotel/boxotel_final_11_infolettre.webp" alt="Inscription à l’infolettre" data-component="Modales" />
+                            </div>
                         </div>
                     </div>
                 </div>

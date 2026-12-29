@@ -7,18 +7,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 
-
-
-
-
     <title>Baie ST-C Projet | Marcos Sosa Silva</title>
     <meta name="description" content="Intégration web responsive de la maquette Figma de la Baie St-Catherine en HTML, SCSS et JavaScript." />
     <meta name="author" content="Marcos Sosa Silva" />
     <meta name="theme-color" content="#090909" />
-
     <link rel="canonical" href="https://xmacci.github.io/bsc.html" />
     <meta property="og:url" content="https://xmacci.github.io/bsc.html" />
-
 
     <!-- Aperçu lors du partage (Facebook, LinkedIn, Discord, iMessage...) -->
     <meta property="og:type" content="website" />
@@ -84,42 +78,7 @@
                 <span class="logo__letter" data-letter="M" style="--i: 0; --rot: -4deg; --drip-x: 05%; --drip-h: 0.45em" aria-hidden="true">M</span><span class="logo__letter" data-letter="a" style="--i: 1; --rot: 3deg; --drip-x: 80%; --drip-h: 0.25em" aria-hidden="true">a</span><span class="logo__letter" data-letter="s" style="--i: 2; --rot: -2deg; --drip-x: 40%; --drip-h: 0" aria-hidden="true">s</span><span class="logo__letter" data-letter="s" style="--i: 3; --rot: 5deg; --drip-x: 55%; --drip-h: 0.6em" aria-hidden="true">s</span>
             </a>
 
-            <ul class="footer__socials header__socials">
-                <li><a href="https://github.com/xMacci" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <svg class="icon icon--lg">
-                            <use href="#icon-github"></use>
-                        </svg>
-                        <span class="header__socials-label" aria-hidden="true">GitHub</span>
-                    </a></li>
-                <li><a href="https://www.linkedin.com/in/marcos-sosa-silva-941729202/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <svg class="icon icon--lg">
-                            <use href="#icon-linkedIn"></use>
-                        </svg>
-                        <span class="header__socials-label" aria-hidden="true">LinkedIn</span>
-                    </a></li>
-                <li><a href="https://www.youtube.com/channel/UCVOjCheD03A4IwJseeHy51Q" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                        <svg class="icon icon--lg">
-                            <use href="#icon-youtube"></use>
-                        </svg>
-                        <span class="header__socials-label" aria-hidden="true">YouTube</span>
-                    </a></li>
-                <li><a href="https://ca.pinterest.com/marcossosasilva002/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
-                        <svg class="icon icon--lg">
-                            <use href="#icon-pinterest"></use>
-                        </svg>
-                        <span class="header__socials-label" aria-hidden="true">Pinterest</span>
-                    </a></li>
-                <li><a href="assets/marcos-sosa-silva-cv.pdf" class="header__socials-cv" target="_blank" rel="noopener" aria-label="Mon CV (PDF)">
-                        <svg class="icon icon--lg">
-                            <use href="#icon-pdf"></use>
-                        </svg>
-                        <span class="header__socials-label" aria-hidden="true">MON CV</span>
-                    </a></li>
-            </ul>
-
             <nav class="nav-menu nav-primary">
-
-
 
 
                 <ul class="links">
@@ -129,7 +88,9 @@
                     <li>
                         <a class="link is-active" href="./projets.html">Mes projets</a>
                     </li>
-
+                    <li>
+                        <a class="link" href="#contact">Contact</a>
+                    </li>
                 </ul>
 
             </nav>
@@ -247,137 +208,187 @@
                 </div>
             </section>
             <div class="separateur"></div>
-            <!-- Processus d'Analyse -->
-            <section class="analysis-process">
-                <div class="wrapper">
-                    <h2 class="analysis-process__main-title">PROCESSUS D’ANALYSE</h2>
-                    <div class="horiz js-horiz" data-horiz>
-                        <div class="analysis-process__track" data-scrolly="fromBottom">
-                            <!-- Étape 1 -->
-                            <article class="analysis-process__panel js-panel">
-                                <div class="analysis-process__step">
-                                    <span class="step-num">01</span>
-                                    <h3>Analyse des composantes</h3>
-                                </div>
+            <!-- Processus (analyse puis création / développement) -->
+            <section class="process">
+                <div class="process__stage js-horiz" data-horiz>
+                    <h2 class="process__main-title js-process-title">Processus d’analyse</h2>
 
-                                <div class="analysis-process__medias">
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_analysis_1_1.webp" alt="Analyse Charte Graphique 1" data-component="Modales" />
-                                    </div>
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_analysis_1_2.webp" alt="Analyse Charte Graphique 2" data-component="Modales" />
-                                    </div>
-                                </div>
-
-                                <p class="analysis-process__desc">
+                    <div class="process__track" data-scrolly="fromBottom">
+                        <!-- Étape 01 -->
+                        <article class="process__panel js-panel" data-title="Processus d’analyse">
+                            <div class="process__info">
+                                <span class="process__num" aria-hidden="true">01</span>
+                                <span class="process__label">Analyse</span>
+                                <h3 class="process__title">Analyse des composantes</h3>
+                                <p class="process__desc">
                                     <span class="text-highlight">Étude approfondie du système graphique</span>
                                     pour extraire et structurer les typographies, la palette de couleurs et les styles visuels sous forme de
                                     <span class="text-highlight">variables SCSS réutilisables</span>
                                     .
                                 </p>
-                            </article>
+                            </div>
 
-                            <!-- Étape 2 -->
-                            <article class="analysis-process__panel js-panel">
-                                <div class="analysis-process__step">
-                                    <span class="step-num">02</span>
-                                    <h3>Analyse des maquettes mobile et desktop</h3>
+                            <div class="process__medias">
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_analysis_1_1.webp" alt="Analyse Charte Graphique 1" data-component="Modales" />
                                 </div>
-
-                                <div class="analysis-process__medias">
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_analysis_2_1.webp" alt="Analyse maquettes desktop" data-component="Modales" />
-                                    </div>
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_analysis_2_2.webp" alt="Analyse maquettes mobile" data-component="Modales" />
-                                    </div>
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_analysis_1_2.webp" alt="Analyse Charte Graphique 2" data-component="Modales" />
                                 </div>
+                            </div>
+                        </article>
 
-                                <p class="analysis-process__desc">
+                        <!-- Étape 02 -->
+                        <article class="process__panel js-panel" data-title="Processus d’analyse">
+                            <div class="process__info">
+                                <span class="process__num" aria-hidden="true">02</span>
+                                <span class="process__label">Analyse</span>
+                                <h3 class="process__title">Analyse des maquettes mobile et desktop</h3>
+                                <p class="process__desc">
                                     <span class="text-highlight">Inspection rigoureuse des maquettes</span>
                                     pour analyser la disposition des grilles, la gestion des
                                     <span class="text-highlight">espacements responsive</span>
                                     et le comportement des composants d'une résolution à l'autre.
                                 </p>
-                            </article>
-                        </div>
-                    </div>
-                </div>
-            </section>
+                            </div>
 
-            <!-- Processus Créatif -->
-            <section class="analysis-process">
-                <div class="wrapper">
-                    <h2 class="analysis-process__main-title">Processus de développement</h2>
-                    <div class="horiz js-horiz" data-horiz>
-                        <div class="analysis-process__track" data-scrolly="fromBottom">
-                            <!-- Étape 1 -->
-                            <article class="analysis-process__panel js-panel">
-                                <div class="analysis-process__step">
-                                    <span class="step-num">01</span>
-                                    <h3>Structure HTML & Architecture SCSS</h3>
+                            <div class="process__medias">
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_analysis_2_1.webp" alt="Analyse maquettes desktop" data-component="Modales" />
                                 </div>
-
-                                <div class="analysis-process__medias">
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_creatif_1_1.webp" alt="HTML" data-component="Modales" />
-                                    </div>
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" src="assets/images/bsc/bsc_creatif_1_2.webp" alt="SCSS" data-component="Modales" />
-                                    </div>
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_analysis_2_2.webp" alt="Analyse maquettes mobile" data-component="Modales" />
                                 </div>
+                            </div>
+                        </article>
 
-                                <p class="analysis-process__desc">
+                        <!-- Étape 03 -->
+                        <article class="process__panel js-panel" data-title="Processus de développement">
+                            <div class="process__info">
+                                <span class="process__num" aria-hidden="true">03</span>
+                                <span class="process__label">Développement</span>
+                                <h3 class="process__title">Structure HTML & Architecture SCSS</h3>
+                                <p class="process__desc">
                                     <span class="text-highlight">Conception sémantique</span>
                                     des pages HTML et rédaction d'un
                                     <span class="text-highlight">code SCSS modulaire</span>
                                     , en appliquant les normes d'intégration et les meilleures pratiques enseignées en classe.
                                 </p>
-                            </article>
+                            </div>
 
-                            <!-- Étape 2 -->
-                            <article class="analysis-process__panel js-panel">
-                                <div class="analysis-process__step">
-                                    <span class="step-num">02</span>
-                                    <h3>Création et ajout des composantes JS</h3>
+                            <div class="process__medias">
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_creatif_1_1.webp" alt="HTML" data-component="Modales" />
                                 </div>
-
-                                <div class="analysis-process__medias">
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_creatif_2_1.webp" alt="Composantes" data-component="Modales" />
-                                    </div>
-                                    <div class="analysis-process__media">
-                                        <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_creatif_2_2.webp" alt="Débogage" data-component="Modales" />
-                                    </div>
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" src="assets/images/bsc/bsc_creatif_1_2.webp" alt="SCSS" data-component="Modales" />
                                 </div>
+                            </div>
+                        </article>
 
-                                <p class="analysis-process__desc">
+                        <!-- Étape 04 -->
+                        <article class="process__panel js-panel" data-title="Processus de développement">
+                            <div class="process__info">
+                                <span class="process__num" aria-hidden="true">04</span>
+                                <span class="process__label">Développement</span>
+                                <h3 class="process__title">Création et ajout des composantes JS</h3>
+                                <p class="process__desc">
                                     <span class="text-highlight">Programmation des interactions dynamiques</span>
                                     en JavaScript, suivie de
                                     <span class="text-highlight">tests de validation rigoureux</span>
                                     sur l'interface pour garantir un fonctionnement sans erreur.
                                 </p>
-                            </article>
+                            </div>
+
+                            <div class="process__medias">
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_creatif_2_1.webp" alt="Composantes" data-component="Modales" />
+                                </div>
+                                <div class="process__media">
+                                    <img width="685" height="547" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_creatif_2_2.webp" alt="Débogage" data-component="Modales" />
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="process__progress" aria-hidden="true">
+                        <span class="process__count"><strong class="js-process-current">01</strong> / 04</span>
+                        <div class="process__bars">
+                            <span class="process__bar is-active"></span>
+                            <span class="process__bar"></span>
+                            <span class="process__bar"></span>
+                            <span class="process__bar"></span>
                         </div>
+                        <span class="process__hint">Défilez →</span>
                     </div>
                 </div>
             </section>
 
-            <section class="resultat">
+            <section class="final-result">
                 <div class="wrapper">
-                    <h2>Résultat final</h2>
-                    <p>
-                        Au terme d'un investissement important, le projet a abouti à un
-                        <span class="text-highlight">site web fluide, performant et fidèle</span>
-                        aux maquettes initiales. Ce travail a permis d'assimiler pleinement les
-                        <span class="text-highlight">techniques d'intégration</span>
-                        vues en cours, tout en développant avec succès une
-                        <span class="text-highlight">composante JavaScript sur-mesure.</span>
-                    </p>
-                    <a href="https://xmacci-web.github.io/bsc/" target="_blank" class="btn" data-component="TextAnimScramble">Voir le projet</a>
-                    <div class="projet_goal_medias" data-scrolly="zoomIn">
-                        <div class="iframe-container">
-                            <iframe loading="lazy" title="Prototype Figma - Baie St-Catherine" src="https://embed.figma.com/proto/J4eYf1qHnLDGXJ1ReXNQfP/Baie-ST-Catherine-Maquette?node-id=2433-183&scaling=scale-down-width&content-scaling=fixed&page-id=1964%3A187&show-proto-sidebar=0&embed-host=share" allowfullscreen></iframe>
+                    <div class="final-result__head">
+                        <div class="final-result__intro">
+                            <span class="final-result__eyebrow">05 · Résultat</span>
+                            <h2 class="final-result__title">Résultat final</h2>
+                            <p class="final-result__text">
+                                Au terme d'un investissement important, le projet a abouti à un
+                                <span class="text-highlight">site web fluide, performant et fidèle</span>
+                                aux maquettes initiales. Ce travail a permis d'assimiler pleinement les
+                                <span class="text-highlight">techniques d'intégration</span>
+                                vues en cours, tout en développant avec succès une
+                                <span class="text-highlight">composante JavaScript sur-mesure.</span>
+                            </p>
+                        </div>
+                        <a href="https://xmacci-web.github.io/bsc/" target="_blank" rel="noopener" class="btn final-result__btn" data-component="TextAnimScramble">Voir le site ↗</a>
+                    </div>
+
+                    <div class="final-result__grid" data-scrolly="fromBottom">
+                        <figure class="final-result__shot">
+                            <img width="1920" height="898" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_final_01_accueil.webp" alt="Page d’accueil de la Baie St-Catherine" data-component="Modales" />
+                            <figcaption class="final-result__caption"><span>01</span> · Accueil</figcaption>
+                        </figure>
+                        <div class="final-result__side">
+                            <figure class="final-result__shot">
+                                <img width="1920" height="1540" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_final_02_histoire.webp" alt="Section Histoire" data-component="Modales" />
+                                <figcaption class="final-result__caption"><span>02</span> · Histoire</figcaption>
+                            </figure>
+                            <figure class="final-result__shot">
+                                <img width="1920" height="1280" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_final_03_tourisme.webp" alt="Section Tourisme" data-component="Modales" />
+                                <figcaption class="final-result__caption"><span>03</span> · Tourisme</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <div class="final-result__more">
+                        <h3 class="final-result__more-title">Autres écrans</h3>
+                        <div class="final-result__strip final-result__strip--3">
+                            <div class="final-result__thumb">
+                                <img width="1920" height="1162" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_final_04_nouvelles.webp" alt="Section des nouvelles" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1920" height="946" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_final_05_video.webp" alt="Section vidéo" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1920" height="940" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_final_06_nous_joindre.webp" alt="Section Nous joindre" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1920" height="1237" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_final_07_faq.webp" alt="Section FAQ" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1920" height="2044" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_final_08_formulaire.webp" alt="Formulaire de contact" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1920" height="695" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_final_09_pied_de_page.webp" alt="Pied de page du site" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1919" height="1079" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_final_10_site_tourisme.webp" alt="Page Tourisme du site en ligne" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1919" height="1079" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_final_11_site_faq.webp" alt="Page FAQ du site en ligne" data-component="Modales" />
+                            </div>
+                            <div class="final-result__thumb">
+                                <img width="1919" height="1079" loading="lazy" decoding="async" class="hover-img" src="assets/images/bsc/bsc_final_12_site_formulaire.webp" alt="Page Formulaire du site en ligne" data-component="Modales" />
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -433,7 +444,7 @@
                         <article class="projet-card">
                             <div class="projet-card__header__container">
                                 <div class="projet-card__header">
-                                    <h3 class="projet-card__title">Portfolio</h3>
+                                    <h3 class="projet-card__title">Mission Zéro</h3>
 
                                     <div class="line">
                                         <span class="line__inner"></span>
@@ -445,22 +456,22 @@
                                     <div class="projet-card__meta">
                                         <h3>Projet étudiant</h3>
                                         <span class="accent">*</span>
-                                        <h3>Production Web</h3>
+                                        <h3>Projet Multimédia</h3>
                                         <span class="accent">*</span>
-                                        <h3>Design</h3>
+                                        <h3>Design UI/UX</h3>
                                     </div>
 
-                                    <h3>CSS JS HTML</h3>
+                                    <h3>Figma After Effects</h3>
                                 </div>
                             </div>
 
-                            <a class="projet-card__body" href="portfolio.html">
+                            <a class="projet-card__body" href="missionzero.html">
                                 <div class="projet-card__image-container">
                                     <!-- Image Noir & Blanc (Visible par défaut) -->
-                                    <img width="948" height="667" loading="lazy" decoding="async" src="assets/images/portfolio/portfolio_nb.webp" alt="Portfolio" class="projet-card__img projet-card__img--nb" />
+                                    <img width="948" height="667" loading="lazy" decoding="async" src="assets/images/missionzero/missionzero_nb.webp" alt="Mission Zéro" class="projet-card__img projet-card__img--nb" />
 
                                     <!-- Image Couleur (Cachée par défaut) -->
-                                    <img width="948" height="667" loading="lazy" decoding="async" src="assets/images/portfolio/portfolio_color.webp" alt="Portfolio Couleur" class="projet-card__img projet-card__img--color" />
+                                    <img width="948" height="667" loading="lazy" decoding="async" src="assets/images/missionzero/missionzero_color.webp" alt="Mission Zéro Couleur" class="projet-card__img projet-card__img--color" />
 
                                     <div class="badge-voir-projet">
                                         <img width="272" height="272" loading="lazy" decoding="async" src="assets/images/voirplus.webp" alt="Voir le projet" />
